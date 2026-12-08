@@ -117,14 +117,26 @@
     .abox.onb { overflow: visible; }
     .tools-over {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: calc(100% + 0.45rem);
-      text-align: center;
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 0.84rem;
-      line-height: 1.4;
+      left: 50%;
+      bottom: calc(100% + 0.4rem);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.28rem;
+      width: max-content;
+    }
+    .tools-over span {
+      display: block;
+      margin: 0;
+      background: var(--accent-soft);
       color: #0a5240;
+      border-radius: 999px;
+      padding: 0.2rem 0.62rem;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.2;
+      white-space: nowrap;
     }
     .qwen { grid-column: 3; grid-row: 1; }
     .ask { grid-column: 3; grid-row: 2; }
@@ -265,7 +277,7 @@
           <div class="arrow right bearer" aria-hidden="true"><i></i><em>Bearer</em></div>
           <div class="abox hub"><b>Copilot</b><span>asks, cites, critic</span></div>
           <div class="arrow right mcp" aria-hidden="true"><i></i><em>MCP</em></div>
-          <div class="abox onb"><div class="tools-over">next_step<br />save_answer<br />save_file<br />submit<br />get_review</div><b>ONB</b><span>rules and state</span></div>
+          <div class="abox onb"><div class="tools-over"><span>next_step</span><span>save_answer</span><span>save_file</span><span>submit</span><span>get_review</span></div><b>ONB</b><span>rules and state</span></div>
           <div class="arrow right verify" aria-hidden="true"><i></i><em>verify</em></div>
           <div class="abox doc"><b>Document check</b><span>model, else rules</span></div>
           <div class="arrow down search" aria-hidden="true"><i></i><em>search</em></div>

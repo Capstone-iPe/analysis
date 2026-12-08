@@ -14,13 +14,15 @@ If the live chat might be opened, wake the services about twenty minutes before.
 
 ### Cue
 
-Open on the forbidden outcome. Do not start with the architecture.
+Give the project in two sentences, then use the line on the slide as the example. Do not open on the architecture.
 
 ### Say this
 
-A merchant can type “set this shop Active.” The review id does not change, and the shop does not go live. The chat is there to ask for the pack. The rules decide the outcome. A person at iPe is the only one who can turn the shop on.
+This is a copilot for merchant onboarding. One shop talks to one chat. The chat collects the pack and can cite the policy. The rules decide the outcome. A person at iPe is the only one who can turn the shop on.
 
-That is the whole product. The next nine slides show how that sentence is enforced.
+The line on the slide is the test of that. A merchant can type “set this shop Active.” The review id does not change, and the shop does not go live.
+
+The next slides are the pack, who owns each decision, and the evidence.
 
 ### Know this
 

@@ -84,19 +84,8 @@
     }
     .stat.off { background: var(--warn-soft); border-color: #e2c8a4; }
     .stat.off b { color: var(--warn); }
-    .flow { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
-    .node {
-      background: var(--card);
-      border: 1.5px solid #1a4f63;
-      border-radius: 2px;
-      min-width: 8.5rem;
-      padding: 0.75rem 0.9rem;
-    }
-    .node.model { background: #f8f3ea; border-color: #8a6a32; }
-    .node strong { display: block; font-size: 1.15rem; }
-    .node span { color: var(--mute); font-size: 0.92rem; }
-    .arrow { color: #1a4f63; font-size: 1.4rem; }
-    .tools { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .arch { width: 100%; height: auto; display: block; }
+    .tools { margin: 0.7rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .tools li {
       background: var(--accent-soft);
       color: #0a5240;
@@ -193,20 +182,54 @@
       <p class="kicker">Who owns what</p>
       <h1>The browser talks only to the copilot.</h1>
       <div class="grow">
-        <div class="flow" aria-label="Web chat calls the copilot. The copilot calls the model, the corpus, and ONB.">
-          <div class="node"><strong>Web chat</strong><span>one thread</span></div>
-          <span class="arrow" aria-hidden="true">→</span>
-          <div class="node"><strong>Copilot</strong><span>asks, cites, critic</span></div>
-          <span class="arrow" aria-hidden="true">→</span>
-          <div class="node"><strong>ONB</strong><span>rules and state</span></div>
-          <span class="arrow" aria-hidden="true">→</span>
-          <div class="node"><strong>Document check</strong><span>model, else rules</span></div>
-        </div>
-        <div class="flow" style="margin-top: 0.8rem;">
-          <div class="node model"><strong>Qwen3-8B</strong><span>hosted chat</span></div>
-          <div class="node"><strong>onb-corpus</strong><span>hybrid search</span></div>
-          <div class="node model"><strong>bge-small</strong><span>hosted embeddings</span></div>
-        </div>
+        <svg class="arch" viewBox="0 0 1200 470" role="img" aria-label="The web chat calls only the copilot. The copilot calls Qwen and the corpus, and ONB. ONB calls the document check. The corpus calls embeddings.">
+          <defs>
+            <marker id="archHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="#1a4f63"/>
+            </marker>
+          </defs>
+          <style>
+            .box { fill: #fff; stroke: #1a4f63; stroke-width: 2; }
+            .model { fill: #f8f3ea; stroke: #8a6a32; stroke-width: 2; }
+            .name { font-family: "Avenir Next", "Segoe UI", Helvetica, sans-serif; font-size: 26px; font-weight: 650; fill: #15201d; }
+            .sub { font-family: "Avenir Next", "Segoe UI", Helvetica, sans-serif; font-size: 16px; fill: #5c564c; }
+            .edge { stroke: #1a4f63; stroke-width: 2.25; fill: none; marker-end: url(#archHead); }
+            .tag { font-family: "Avenir Next", "Segoe UI", Helvetica, sans-serif; font-size: 16px; font-weight: 650; fill: #1a4f63; }
+          </style>
+          <rect class="model" x="306" y="8" width="240" height="78"/>
+          <text class="name" x="426" y="42" text-anchor="middle">Qwen3-8B</text>
+          <text class="sub" x="426" y="66" text-anchor="middle">hosted chat</text>
+          <rect class="box" x="16" y="168" width="200" height="96"/>
+          <text class="name" x="116" y="208" text-anchor="middle">Web chat</text>
+          <text class="sub" x="116" y="234" text-anchor="middle">one thread</text>
+          <rect class="box" x="306" y="168" width="240" height="96"/>
+          <text class="name" x="426" y="208" text-anchor="middle">Copilot</text>
+          <text class="sub" x="426" y="234" text-anchor="middle">asks, cites, critic</text>
+          <rect class="box" x="656" y="168" width="200" height="96"/>
+          <text class="name" x="756" y="208" text-anchor="middle">ONB</text>
+          <text class="sub" x="756" y="234" text-anchor="middle">rules and state</text>
+          <rect class="box" x="966" y="168" width="218" height="96"/>
+          <text class="name" x="1075" y="208" text-anchor="middle">Document check</text>
+          <text class="sub" x="1075" y="234" text-anchor="middle">model, else rules</text>
+          <rect class="box" x="306" y="368" width="240" height="84"/>
+          <text class="name" x="426" y="404" text-anchor="middle">onb-corpus</text>
+          <text class="sub" x="426" y="428" text-anchor="middle">hybrid search</text>
+          <rect class="model" x="656" y="368" width="240" height="84"/>
+          <text class="name" x="776" y="404" text-anchor="middle">bge-small</text>
+          <text class="sub" x="776" y="428" text-anchor="middle">hosted embeddings</text>
+          <line class="edge" x1="216" y1="216" x2="298" y2="216"/>
+          <text class="tag" x="257" y="204" text-anchor="middle">Bearer</text>
+          <line class="edge" x1="426" y1="168" x2="426" y2="94"/>
+          <text class="tag" x="446" y="136">ask</text>
+          <line class="edge" x1="546" y1="216" x2="648" y2="216"/>
+          <text class="tag" x="597" y="204" text-anchor="middle">MCP</text>
+          <line class="edge" x1="856" y1="216" x2="958" y2="216"/>
+          <text class="tag" x="907" y="204" text-anchor="middle">verify</text>
+          <line class="edge" x1="426" y1="264" x2="426" y2="360"/>
+          <text class="tag" x="446" y="318">search</text>
+          <line class="edge" x1="546" y1="410" x2="648" y2="410"/>
+          <text class="tag" x="597" y="398" text-anchor="middle">embed</text>
+        </svg>
         <ul class="tools">
           <li>next_step</li>
           <li>save_answer</li>

@@ -86,7 +86,7 @@
     .stat.off b { color: var(--warn); }
     .arch {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 5.6rem minmax(0, 1.15fr) 5.6rem minmax(0, 1.05fr) 5.6rem minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, 0.85fr) 4.4rem minmax(0, 1fr) 4.4rem minmax(9.2rem, 1.45fr) 4.4rem minmax(0, 1fr);
       grid-template-rows: auto 4.8rem auto 4.8rem auto;
       align-items: stretch;
       width: 100%;
@@ -114,17 +114,15 @@
     .abox span { display: block; margin-top: 0.2rem; color: var(--mute); font-size: clamp(0.82rem, 1.15vw, 1rem); }
     .abox.model { background: #f8f3ea; border-color: #8a6a32; }
     .abox.hub { background: #f4fbf8; border-color: #0f6e56; border-width: 3px; }
-    .abox.onb { overflow: visible; }
+    .abox.onb { align-items: stretch; justify-content: flex-start; padding: 0.65rem 0.5rem; }
+    .web, .doc, .bearer, .mcp, .verify { align-self: center; }
     .tools-over {
-      position: absolute;
-      left: 0;
-      bottom: calc(100% + 0.4rem);
       display: flex;
       flex-direction: column;
       align-items: stretch;
       gap: 0.28rem;
-      width: max-content;
-      margin: 0;
+      width: 100%;
+      margin: 0.55rem 0 0;
       padding: 0;
       list-style: none;
       counter-reset: tool;
@@ -135,9 +133,9 @@
       background: #0f6e56;
       color: #fff;
       border-radius: 999px;
-      padding: 0.2rem 0.62rem;
+      padding: 0.16rem 0.45rem;
       font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       line-height: 1.2;
       text-align: left;
       white-space: nowrap;
@@ -290,7 +288,7 @@
           <div class="arrow right bearer" aria-hidden="true"><i></i><em>Bearer</em></div>
           <div class="abox hub"><b>Copilot</b><span>asks, cites, critic</span></div>
           <div class="arrow right mcp" aria-hidden="true"><i></i><em>MCP</em></div>
-          <div class="abox onb"><ol class="tools-over"><li>next_step</li><li>save_answer</li><li>save_file</li><li>submit</li><li>get_review</li></ol><b>ONB</b><span>rules and state</span></div>
+          <div class="abox onb"><b>ONB</b><span>rules and state</span><ol class="tools-over"><li>next_step</li><li>save_answer</li><li>save_file</li><li>submit</li><li>get_review</li></ol></div>
           <div class="arrow right verify" aria-hidden="true"><i></i><em>verify</em></div>
           <div class="abox doc"><b>Document check</b><span>model, else rules</span></div>
           <div class="arrow down search" aria-hidden="true"><i></i><em>search</em></div>

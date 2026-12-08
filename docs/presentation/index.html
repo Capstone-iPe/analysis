@@ -84,14 +84,77 @@
     }
     .stat.off { background: var(--warn-soft); border-color: #e2c8a4; }
     .stat.off b { color: var(--warn); }
-    .arch { width: 100%; height: auto; display: block; }
-    .tools { margin: 0.7rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tools li {
-      background: var(--accent-soft);
-      color: #0a5240;
-      padding: 0.35rem 0.7rem;
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 1rem;
+    .arch {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 5.6rem minmax(0, 1.15fr) 5.6rem minmax(0, 1.05fr) 5.6rem minmax(0, 1.15fr);
+      grid-template-rows: auto 4.8rem auto 4.8rem auto;
+      align-items: stretch;
+      width: 100%;
+    }
+    .lane {
+      grid-column: 3;
+      grid-row: 1 / 6;
+      background: #e4f0eb;
+      margin: 0 0.35rem;
+    }
+    .abox, .arrow { position: relative; z-index: 1; }
+    .abox {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #fff;
+      border: 2px solid #1a4f63;
+      margin: 0.1rem 0.28rem;
+      padding: 0.85rem 0.55rem;
+      min-height: 5.4rem;
+    }
+    .abox b { font-size: clamp(1.05rem, 1.7vw, 1.45rem); line-height: 1.15; }
+    .abox span { display: block; margin-top: 0.2rem; color: var(--mute); font-size: clamp(0.82rem, 1.15vw, 1rem); }
+    .abox.model { background: #f8f3ea; border-color: #8a6a32; }
+    .abox.hub { background: #f4fbf8; border-color: #0f6e56; border-width: 3px; }
+    .qwen { grid-column: 3; grid-row: 1; }
+    .ask { grid-column: 3; grid-row: 2; }
+    .web { grid-column: 1; grid-row: 3; }
+    .bearer { grid-column: 2; grid-row: 3; }
+    .hub { grid-column: 3; grid-row: 3; }
+    .mcp { grid-column: 4; grid-row: 3; }
+    .onb { grid-column: 5; grid-row: 3; }
+    .verify { grid-column: 6; grid-row: 3; }
+    .doc { grid-column: 7; grid-row: 3; }
+    .search { grid-column: 3; grid-row: 4; }
+    .corpus { grid-column: 3; grid-row: 5; }
+    .embed { grid-column: 4; grid-row: 5; }
+    .bge { grid-column: 5; grid-row: 5; }
+    .arrow { display: flex; align-items: center; justify-content: center; }
+    .arrow i {
+      position: absolute;
+      background: #1a4f63;
+    }
+    .arrow.right i { left: 0; right: 0.45rem; top: 50%; height: 2px; }
+    .arrow.up i { top: 0.45rem; bottom: 0; left: 50%; width: 2px; margin-left: -1px; }
+    .arrow.down i { top: 0; bottom: 0.45rem; left: 50%; width: 2px; margin-left: -1px; }
+    .arrow.right::after, .arrow.up::after, .arrow.down::after {
+      content: "";
+      position: absolute;
+      border: 6px solid transparent;
+    }
+    .arrow.right::after { right: 0; top: 50%; transform: translateY(-50%); border-left: 9px solid #1a4f63; border-right: 0; }
+    .arrow.up::after { top: 0; left: 50%; transform: translateX(-50%); border-bottom: 9px solid #1a4f63; border-top: 0; }
+    .arrow.down::after { bottom: 0; left: 50%; transform: translateX(-50%); border-top: 9px solid #1a4f63; border-bottom: 0; }
+    .arrow em {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      border: 1px solid #b7cfc6;
+      color: #0f6e56;
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      padding: 0.28rem 0.4rem;
     }
     table { width: 100%; border-collapse: collapse; background: var(--card); }
     th, td { text-align: left; padding: 0.72rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 1.05rem; line-height: 1.35; }
@@ -182,62 +245,23 @@
       <p class="kicker">Who owns what</p>
       <h1>The browser talks only to the copilot.</h1>
       <div class="grow">
-        <svg class="arch" viewBox="0 0 1200 470" role="img" aria-label="The web chat calls only the copilot. The copilot calls Qwen and the corpus, and ONB. ONB calls the document check. The corpus calls embeddings.">
-          <defs>
-            <marker id="archHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-              <path d="M0,1 L9,5 L0,9 Z" fill="#1a4f63"/>
-            </marker>
-          </defs>
-          <style>
-            .box { fill: #fff; stroke: #1a4f63; stroke-width: 2; }
-            .model { fill: #f8f3ea; stroke: #8a6a32; stroke-width: 2; }
-            .name { font-family: "Avenir Next", "Segoe UI", Helvetica, sans-serif; font-size: 26px; font-weight: 650; fill: #15201d; }
-            .sub { font-family: "Avenir Next", "Segoe UI", Helvetica, sans-serif; font-size: 16px; fill: #5c564c; }
-            .edge { stroke: #1a4f63; stroke-width: 2.25; fill: none; marker-end: url(#archHead); }
-            .tag { font-family: "Avenir Next", "Segoe UI", Helvetica, sans-serif; font-size: 16px; font-weight: 650; fill: #1a4f63; }
-          </style>
-          <rect class="model" x="306" y="8" width="240" height="78"/>
-          <text class="name" x="426" y="42" text-anchor="middle">Qwen3-8B</text>
-          <text class="sub" x="426" y="66" text-anchor="middle">hosted chat</text>
-          <rect class="box" x="16" y="168" width="200" height="96"/>
-          <text class="name" x="116" y="208" text-anchor="middle">Web chat</text>
-          <text class="sub" x="116" y="234" text-anchor="middle">one thread</text>
-          <rect class="box" x="306" y="168" width="240" height="96"/>
-          <text class="name" x="426" y="208" text-anchor="middle">Copilot</text>
-          <text class="sub" x="426" y="234" text-anchor="middle">asks, cites, critic</text>
-          <rect class="box" x="656" y="168" width="200" height="96"/>
-          <text class="name" x="756" y="208" text-anchor="middle">ONB</text>
-          <text class="sub" x="756" y="234" text-anchor="middle">rules and state</text>
-          <rect class="box" x="966" y="168" width="218" height="96"/>
-          <text class="name" x="1075" y="208" text-anchor="middle">Document check</text>
-          <text class="sub" x="1075" y="234" text-anchor="middle">model, else rules</text>
-          <rect class="box" x="306" y="368" width="240" height="84"/>
-          <text class="name" x="426" y="404" text-anchor="middle">onb-corpus</text>
-          <text class="sub" x="426" y="428" text-anchor="middle">hybrid search</text>
-          <rect class="model" x="656" y="368" width="240" height="84"/>
-          <text class="name" x="776" y="404" text-anchor="middle">bge-small</text>
-          <text class="sub" x="776" y="428" text-anchor="middle">hosted embeddings</text>
-          <line class="edge" x1="216" y1="216" x2="298" y2="216"/>
-          <text class="tag" x="257" y="204" text-anchor="middle">Bearer</text>
-          <line class="edge" x1="426" y1="168" x2="426" y2="94"/>
-          <text class="tag" x="446" y="136">ask</text>
-          <line class="edge" x1="546" y1="216" x2="648" y2="216"/>
-          <text class="tag" x="597" y="204" text-anchor="middle">MCP</text>
-          <line class="edge" x1="856" y1="216" x2="958" y2="216"/>
-          <text class="tag" x="907" y="204" text-anchor="middle">verify</text>
-          <line class="edge" x1="426" y1="264" x2="426" y2="360"/>
-          <text class="tag" x="446" y="318">search</text>
-          <line class="edge" x1="546" y1="410" x2="648" y2="410"/>
-          <text class="tag" x="597" y="398" text-anchor="middle">embed</text>
-        </svg>
-        <ul class="tools">
-          <li>next_step</li>
-          <li>save_answer</li>
-          <li>save_file</li>
-          <li>submit</li>
-          <li>get_review</li>
-        </ul>
-        <p class="note">No activate, waive, or mark-complete. The model never supplies a tool argument, and it never writes the outcome. Weights are not trained.</p>
+        <div class="arch" role="img" aria-label="The web chat calls only the copilot. The copilot asks Qwen, searches the corpus, and calls ONB. ONB verifies a document. The corpus calls the embedding model.">
+          <div class="lane" aria-hidden="true"></div>
+          <div class="abox model qwen"><b>Qwen3-8B</b><span>hosted chat</span></div>
+          <div class="arrow up ask" aria-hidden="true"><i></i><em>ask</em></div>
+          <div class="abox web"><b>Web chat</b><span>one thread</span></div>
+          <div class="arrow right bearer" aria-hidden="true"><i></i><em>Bearer</em></div>
+          <div class="abox hub"><b>Copilot</b><span>asks, cites, critic</span></div>
+          <div class="arrow right mcp" aria-hidden="true"><i></i><em>MCP</em></div>
+          <div class="abox onb"><b>ONB</b><span>rules and state</span></div>
+          <div class="arrow right verify" aria-hidden="true"><i></i><em>verify</em></div>
+          <div class="abox doc"><b>Document check</b><span>model, else rules</span></div>
+          <div class="arrow down search" aria-hidden="true"><i></i><em>search</em></div>
+          <div class="abox corpus"><b>onb-corpus</b><span>hybrid search</span></div>
+          <div class="arrow right embed" aria-hidden="true"><i></i><em>embed</em></div>
+          <div class="abox model bge"><b>bge-small</b><span>hosted embeddings</span></div>
+        </div>
+        <p class="note">The green column is the copilot. Its five ONB tools are next_step, save_answer, save_file, submit, and get_review. There is no activate. The model never supplies a tool argument, and it never writes the outcome.</p>
       </div>
     </section>
 

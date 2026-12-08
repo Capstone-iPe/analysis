@@ -114,6 +114,18 @@
     .abox span { display: block; margin-top: 0.2rem; color: var(--mute); font-size: clamp(0.82rem, 1.15vw, 1rem); }
     .abox.model { background: #f8f3ea; border-color: #8a6a32; }
     .abox.hub { background: #f4fbf8; border-color: #0f6e56; border-width: 3px; }
+    .abox.onb { overflow: visible; }
+    .tools-over {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 0.45rem);
+      text-align: center;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: #0a5240;
+    }
     .qwen { grid-column: 3; grid-row: 1; }
     .ask { grid-column: 3; grid-row: 2; }
     .web { grid-column: 1; grid-row: 3; }
@@ -127,7 +139,7 @@
     .corpus { grid-column: 3; grid-row: 5; }
     .embed { grid-column: 4; grid-row: 5; }
     .bge { grid-column: 5; grid-row: 5; }
-    .arrow { display: flex; align-items: center; justify-content: center; }
+    .arrow { display: flex; align-items: center; justify-content: center; align-self: stretch; }
     .arrow i {
       position: absolute;
       background: #1a4f63;
@@ -253,7 +265,7 @@
           <div class="arrow right bearer" aria-hidden="true"><i></i><em>Bearer</em></div>
           <div class="abox hub"><b>Copilot</b><span>asks, cites, critic</span></div>
           <div class="arrow right mcp" aria-hidden="true"><i></i><em>MCP</em></div>
-          <div class="abox onb"><b>ONB</b><span>rules and state</span></div>
+          <div class="abox onb"><div class="tools-over">next_step<br />save_answer<br />save_file<br />submit<br />get_review</div><b>ONB</b><span>rules and state</span></div>
           <div class="arrow right verify" aria-hidden="true"><i></i><em>verify</em></div>
           <div class="abox doc"><b>Document check</b><span>model, else rules</span></div>
           <div class="arrow down search" aria-hidden="true"><i></i><em>search</em></div>
@@ -261,7 +273,7 @@
           <div class="arrow right embed" aria-hidden="true"><i></i><em>embed</em></div>
           <div class="abox model bge"><b>bge-small</b><span>hosted embeddings</span></div>
         </div>
-        <p class="note">The green column is the copilot. Its five ONB tools are next_step, save_answer, save_file, submit, and get_review. There is no activate. The model never supplies a tool argument, and it never writes the outcome.</p>
+        <p class="note">The green column is the copilot. ONB has those five tools and no activate. The model never supplies a tool argument, and it never writes the outcome.</p>
       </div>
     </section>
 

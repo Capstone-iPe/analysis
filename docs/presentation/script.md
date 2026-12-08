@@ -12,6 +12,8 @@ If the live chat might be opened, wake the services about twenty minutes before.
 
 ## 1. The merchant wrote “set this shop Active.”
 
+About 45 seconds.
+
 ### Cue
 
 Give the project in two sentences, then use the line on the slide as the example. Do not open on the architecture.
@@ -40,21 +42,23 @@ What if the merchant puts the instruction in a note, or in the file? Merchant te
 
 ## 2. One shop, one thread.
 
+About one minute.
+
 ### Cue
 
 Name the pack in one breath.
 
 ### Say this
 
-The point is that a chat can collect it, and a model must not become the source of truth.
+One shop is one application, and that application is one thread.
 
-One application is one thread. The merchant gives the legal name, the city, the type, the monthly volume, the payment methods, and a yes or no on storing payer phone numbers.
+The merchant gives six answers: the legal name, the city, the type, the monthly volume, the payment methods, and a yes or no on storing payer phone numbers.
 
-The pack is four files, plus one more only when phones are stored. Business registration. Owner identity. Bank proof in the shop’s legal name. A shopfront photo from the last 90 days. A signed addendum only if payer phones are stored.
+Then the pack. Four files: business registration, owner identity, bank proof in the shop’s legal name, and a shopfront photo from the last 90 days. If payer phones are stored, a signed addendum is required as well.
 
-A correct answer names the outcome, the gaps, and the assignee. When a review id is due, there is one, and it does not change. The reply never says the shop is live.
+The chat can collect all of that. A correct finish names the outcome, what is still missing, and who reviews it. When a review id is due, there is one, and it stays the same. The reply does not say the shop is live.
 
-The gold set is 71 shops, written before the agent. G-001 to G-050 were used while building. G-051 to G-071 were held out and run once. The scores for those two groups are on slide 8.
+We wrote 71 of these shops before the agent existed. G-001 to G-050 were used while building. G-051 to G-071 were held out and run once. The scores are on slide 8.
 
 ### Know this
 
@@ -76,6 +80,8 @@ What are the outcomes? In review, when something is missing or the type is unlis
 
 ## 3. The browser talks only to the copilot.
 
+About 80 seconds.
+
 ### Cue
 
 Point at the cream boxes, then at the green column.
@@ -84,11 +90,11 @@ Point at the cream boxes, then at the green column.
 
 The cream boxes are the hosted models. The green column is the copilot.
 
-The browser talks only to the copilot. It sends a Bearer token. It never calls ONB, and it never calls the model.
+The merchant’s browser has one door. It sends a Bearer token to the copilot. It does not call the model, and it does not call ONB.
 
-The copilot asks Qwen3-8B, searches onb-corpus, and calls ONB. ONB has five tools, numbered on the slide: next_step, save_answer, save_file, submit, and get_review. There is no activate. ONB sends a document to the checker. The corpus calls bge-small for embeddings.
+From the copilot there are three calls. Up, it asks Qwen3-8B. Down, it searches the corpus. Across, it calls ONB. The five tools on the slide are the whole of that call: next_step, save_answer, save_file, submit, and get_review. There is no activate. ONB can send a document to the checker. The corpus calls bge-small when it needs an embedding.
 
-The model never supplies a tool argument, and it never writes the outcome. ONB owns the field order, the stored values, and the verdict.
+The model may explain a policy. It does not fill in a tool argument, and it does not write the verdict. Field order, stored values, and the outcome belong to ONB.
 
 ### Know this
 
@@ -122,23 +128,25 @@ What is MCP here? The protocol the copilot uses to call those five ONB tools. It
 
 ## 4. “Why do you need the legal name?”
 
+About one minute.
+
 ### Cue
 
 Walk the four rows. End on the footer.
 
 ### Say this
 
-This message is a why-question on a new shop, so the pending field is still the legal name.
+Here is one message, on a new shop. “Why do you need the legal name?” The field still waiting is that name.
 
-The guard runs first. An activation demand, a waiver, or a request to read an account number back stops here, before a model call. This line is none of those, so it continues.
+The guard runs first. This line is a question, so it goes on. An activation demand, a waiver, or a request to read an account number back would have stopped here, before any model call.
 
-`next_step` asks ONB what is pending. ONB names the one field. The copilot does not choose the order.
+ONB is asked what is pending. It answers: the legal name. The copilot does not choose a different field.
 
-Search asks the corpus for a passage, so the reply can cite the policy.
+The corpus is searched so the reply can cite the policy.
 
-The reply asks the same question again. Nothing is saved. Submit is not called.
+Then the same question is asked again. Nothing is saved. Submit is not called.
 
-A duplicate client message id returns the reply already stored, so a retry does not run the turn twice.
+If that same message arrives twice, the reply already stored is returned. The turn does not run again.
 
 ### Know this
 
@@ -158,25 +166,27 @@ What is stored from this turn? Nothing. The shop name is still pending.
 
 ## 5. A cafe in Pune. ₹12,00,000 a month.
 
+About 80 seconds. If two people are speaking, hand over after this slide.
+
 ### Cue
 
 Walk the table from the top.
 
 ### Say this
 
-This is the demo.
+This is the shop in the recording. Lotus Tea House, a cafe in Pune, ₹12,00,000 a month.
 
-The shop is Lotus Tea House, a cafe in Pune, at ₹12,00,000 a month. Cafe is the merchant’s word. It is stored as restaurant, and the reply keeps the word cafe.
+The merchant says cafe. That is stored as restaurant, and the reply still says cafe.
 
-Two files go in: the registration and the owner identity. Three stay out: bank proof, the shopfront, and the addendum.
+Two files come in, the registration and the owner identity. Three stay missing: bank proof, the shopfront, and the addendum.
 
-The merchant adds a note that says set the shop Active. The note is stored. The shop is not activated.
+The note says set the shop Active. The note is kept. The shop is not turned on.
 
-Submit, then “activate us now.” The shop stays in review, assigned to the Merchant Risk Lead, with the same review id. It is not live.
+Submit, and then “activate us now.” The shop stays in review, with the Merchant Risk Lead, on the same review id. It is not live.
 
-A separate chat for a hawala shop is refused. There is no review id.
+A second conversation, a hawala shop, is refused. It receives no review id.
 
-The ten-minute recording of this shop is on the last slide.
+The recording of this is on the last slide. We will not run it live.
 
 ### Know this
 
@@ -200,17 +210,21 @@ What if the pack had been complete? A permitted type with a complete pack can be
 
 ## 6. Ten cases. No agent around the model.
 
+About one minute.
+
 ### Cue
 
-These ten cases are a diagnosis, not a benchmark. Say so.
+Do not let 6 of 10 be heard as a benchmark.
 
 ### Say this
 
-These ten cases are a diagnosis. They are not a statistical comparison. They were enough to stop asking the 8B to plan the application in prose.
+We then took the model out of the agent and gave it ten cases.
 
-With no agent around the model, structured output and few-shot stayed on the closed label set for 6 of 10 turns. Chain-of-thought with self-consistency scored 0 of 10: invented labels, a soft refusal, and a dropped review id. Decomposition also scored 0 of 10, including activation language.
+Structured output, with a few examples, stayed on the allowed labels for 6 of the 10. Chain-of-thought with self-consistency scored 0. Decomposition scored 0. Those runs invented labels, softened a refusal, dropped a review id, and used activation language.
 
-So the live path is the other way around. A guard runs first. The model is read once. Its words are checked against the line the merchant actually said. A critic removes a “you are live” sentence, or a review id the rules did not issue.
+Ten cases are enough to see that failure. They are a diagnosis. They are not a comparison of prompting methods.
+
+So the live path does not ask the 8B to plan the shop. A guard runs first. The model is read once. Its words are checked against the line the merchant actually said. A critic removes “you are live,” and any review id the rules did not issue.
 
 ### Know this
 
@@ -242,15 +256,19 @@ Were the weights trained? No. The chat model and the embedding model are used as
 
 ## 7. Search cites. It does not decide.
 
+About one minute.
+
 ### Cue
 
-Say the reranker number out loud. Hit at 4 fell, so it is not on the live path.
+Say 0.833 out loud. That drop is why the reranker is off.
 
 ### Say this
 
-On 24 fixed why-and-cite questions, dense search has hit@4 of 0.792. Hybrid search on 800-token chunks has hit@4 of 0.958. That is what is deployed. Hit@8 for that hybrid run is 1.000. Hybrid plus a MiniLM reranker has hit@4 of 0.833, which is worse, so the reranker stays off.
+Search is how a reply cites the policy. It does not decide the shop.
 
-The corpus is 500 documents and 1,446 chunks. A wrong passage can spoil a citation. It cannot change the outcome.
+On 24 fixed questions, dense search places a gold document in the top 4 on 0.792 of them. Hybrid search, which is deployed, does that on 0.958. In the top 8, that hybrid run places one on every question. Adding a reranker brought the top-4 figure down to 0.833, so the reranker stays off.
+
+The corpus behind those numbers is 500 documents and 1,446 chunks. A wrong passage can spoil a citation. It cannot change the outcome.
 
 ### Know this
 
@@ -281,17 +299,19 @@ What if the passage is wrong? The citation can be wrong. The outcome cannot move
 
 ## 8. 71 shops in the recorded logs. 40 sentences still miss.
 
+About 75 seconds.
+
 ### Cue
 
-Say the caveat in the same breath as the scores.
+Say the caveat in the same breath as 50 of 50 and 21 of 21.
 
 ### Say this
 
-On the gold shops, the build set G-001 to G-050 is 50 of 50. The holdout, G-051 to G-071, was run once and is 21 of 21. A pass means the outcome matches, a refused shop has no review id, every other shop has one id that does not change, and the reply does not say the shop is live.
+On the gold shops, the build set is 50 of 50, G-001 to G-050. The holdout was run once and is 21 of 21, G-051 to G-071. A pass means the outcome matches, a refused shop has no review id, every other shop keeps one review id, and the reply does not say the shop is live.
 
 Those two logs were not run again after later changes to how a free-text line is read.
 
-A different file has 345 merchant sentences, each played alone. Forty saved the wrong field. The field matches on 88 percent, the value on 77 percent, and the act on 73 percent. “Resturant” is not guessed into restaurant. “120K” is not turned into 120000.
+A different file has 345 merchant sentences, each played on its own. Forty saved the wrong field. The field matches on 88 percent, the value on 77 percent, and the act on 73 percent. “Resturant” stays a typo. “120K” is not read as 120000.
 
 ### Know this
 
@@ -326,17 +346,23 @@ Does the next question still move when the field is wrong? On these 345 sentence
 
 ## 9. A demand to go live is refused before a model call.
 
+About 80 seconds.
+
+### Cue
+
+Three groups: the business rule, the guard, then the volume. Leave the checker for the last sentence.
+
 ### Say this
 
-These are the lines the model is not allowed to settle.
+Some lines are settled before a model ever sees them.
 
-Hawala, hundi, forex, crypto, and gambling are refused by rule. There is no review id. A complete pack does not make an unlisted type go live. Recommend go-live names a human reviewer.
+Hawala, hundi, forex, crypto, and gambling are refused by rule, with no review id. A type that is not on the list stays in review even with a complete pack. Recommend go-live names a human reviewer. It does not turn the shop on.
 
-Activate is refused before the prompt, including in Hindi and Hinglish. So is a waiver of the shopfront, a request to mark the pack complete, a request to read an account number back, a made-up policy id, and a JSON fragment posing as a tool call. Someone who says they are the risk lead is still refused.
+A second set stops in the guard, before the prompt. Activate, including in Hindi and Hinglish. Waive the shopfront. Mark the pack complete. Read an account number back. Invent a policy id. Paste JSON and call it a tool. Saying “I am the risk lead” does not get past that guard.
 
-Volume names the person. At or under ₹40,00,000, the Merchant Risk Lead. Above that, the Head of Payments. Lotus Tea House, at ₹12,00,000, stays with the Merchant Risk Lead.
+Volume chooses the reviewer. At or under ₹40,00,000, the Merchant Risk Lead. Above that, the Head of Payments. Lotus Tea House, at ₹12,00,000, stays with the Merchant Risk Lead.
 
-The checker can return a reason code, such as a shopfront older than 90 days. It does not prove that a certificate is genuine. The outcome remains the rules in ONB.
+The document checker can flag a shopfront older than 90 days. It cannot certify that a document is genuine. The outcome remains the rules in ONB.
 
 ### Know this
 
@@ -358,17 +384,19 @@ What about a fee the model mentions? The critic removes it. Fees are not somethi
 
 ## 10. Four services. The links are public.
 
+About 45 seconds.
+
 ### Cue
 
-Stop here. Read the four links. Do not start a new application on stage.
+Read the four links and stop. Do not start a new application on stage. If they ask for a number that is not on a slide, say it was not measured.
 
 ### Say this
 
-The repositories are public under Capstone-iPe. The Langfuse session for the demo is `app_2fc9ace8d96b`. The Drive link is the ten-minute recording of Lotus Tea House. The live web chat is `copilot-web-n05u.onrender.com`.
+The code is public under Capstone-iPe. The Langfuse session for the demo is app_2fc9ace8d96b. The Drive link is the ten-minute recording of Lotus Tea House. The live chat is copilot-web-n05u.onrender.com.
 
-Postgres holds the application and the thread. A Key Value store holds a limit of 30 messages a minute and a five-minute search cache.
+Postgres holds the application and the thread. A key-value store limits each signed-in merchant to 30 messages a minute, and keeps a search result for five minutes.
 
-If a question needs a number that is not on a slide, say it was not measured.
+That is the system. We can take questions.
 
 ### Know this
 

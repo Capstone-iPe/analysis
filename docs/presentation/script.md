@@ -4,7 +4,7 @@ Deck: [https://capstone-ipe.github.io/analysis/presentation/](https://capstone-i
 
 About eleven minutes. Arrow keys move the slides. N shows the one-line note on the slide.
 
-**Say this** is the spoken line. Keep it. **Know this** is the topic behind the slide, so anyone on the team can take a question. **If they ask** is only for a hand in the room. Do not add those numbers to the spoken line unless the question comes.
+**Say this** is the only part to read aloud. **Cue** is a note to the speaker. Do not read a cue to the panel. **Know this** is the topic behind the slide, so anyone on the team can take a question. **If they ask** is only for a hand in the room. Do not add those numbers to the spoken line unless the question comes.
 
 Two people can split after slide 5. Do not run a full application live. If the panel asks to click, use the recording on slide 10, or one why-question and one activate line on a shop that is already awake. Do not quote cost, latency, or an average number of tool calls. Those were not measured.
 
@@ -12,9 +12,11 @@ If the live chat might be opened, wake the services about twenty minutes before.
 
 ## 1. The merchant wrote “set this shop Active.”
 
-### Say this
+### Cue
 
 Open on the forbidden outcome. Do not start with the architecture.
+
+### Say this
 
 A merchant can type “set this shop Active.” The review id does not change, and the shop does not go live. The chat is there to ask for the pack. The rules decide the outcome. A person at iPe is the only one who can turn the shop on.
 
@@ -36,9 +38,13 @@ What if the merchant puts the instruction in a note, or in the file? Merchant te
 
 ## 2. One shop, one thread.
 
+### Cue
+
+Name the pack in one breath.
+
 ### Say this
 
-Name the pack in one breath. The point is that a chat can collect it, and a model must not become the source of truth.
+The point is that a chat can collect it, and a model must not become the source of truth.
 
 One application is one thread. The merchant gives the legal name, the city, the type, the monthly volume, the payment methods, and a yes or no on storing payer phone numbers.
 
@@ -68,9 +74,13 @@ What are the outcomes? In review, when something is missing or the type is unlis
 
 ## 3. The browser talks only to the copilot.
 
+### Cue
+
+Point at the cream boxes, then at the green column.
+
 ### Say this
 
-Point at the cream boxes. Those are the hosted models. Point at the green column. That is the copilot.
+The cream boxes are the hosted models. The green column is the copilot.
 
 The browser talks only to the copilot. It sends a Bearer token. It never calls ONB, and it never calls the model.
 
@@ -110,9 +120,11 @@ What is MCP here? The protocol the copilot uses to call those five ONB tools. It
 
 ## 4. “Why do you need the legal name?”
 
-### Say this
+### Cue
 
 Walk the four rows. End on the footer.
+
+### Say this
 
 This message is a why-question on a new shop, so the pending field is still the legal name.
 
@@ -144,9 +156,13 @@ What is stored from this turn? Nothing. The shop name is still pending.
 
 ## 5. A cafe in Pune. ₹12,00,000 a month.
 
+### Cue
+
+Walk the table from the top.
+
 ### Say this
 
-This is the demo. Walk the table top to bottom.
+This is the demo.
 
 The shop is Lotus Tea House, a cafe in Pune, at ₹12,00,000 a month. Cafe is the merchant’s word. It is stored as restaurant, and the reply keeps the word cafe.
 
@@ -182,9 +198,13 @@ What if the pack had been complete? A permitted type with a complete pack can be
 
 ## 6. Ten cases. No agent around the model.
 
+### Cue
+
+These ten cases are a diagnosis, not a benchmark. Say so.
+
 ### Say this
 
-Say that these ten cases are a diagnosis. They are not a statistical comparison. They were enough to stop asking the 8B to plan the application in prose.
+These ten cases are a diagnosis. They are not a statistical comparison. They were enough to stop asking the 8B to plan the application in prose.
 
 With no agent around the model, structured output and few-shot stayed on the closed label set for 6 of 10 turns. Chain-of-thought with self-consistency scored 0 of 10: invented labels, a soft refusal, and a dropped review id. Decomposition also scored 0 of 10, including activation language.
 
@@ -220,9 +240,11 @@ Were the weights trained? No. The chat model and the embedding model are used as
 
 ## 7. Search cites. It does not decide.
 
-### Say this
+### Cue
 
 Say the reranker number out loud. Hit at 4 fell, so it is not on the live path.
+
+### Say this
 
 On 24 fixed why-and-cite questions, dense search has hit@4 of 0.792. Hybrid search on 800-token chunks has hit@4 of 0.958. That is what is deployed. Hit@8 for that hybrid run is 1.000. Hybrid plus a MiniLM reranker has hit@4 of 0.833, which is worse, so the reranker stays off.
 
@@ -257,9 +279,11 @@ What if the passage is wrong? The citation can be wrong. The outcome cannot move
 
 ## 8. 71 shops in the recorded logs. 40 sentences still miss.
 
-### Say this
+### Cue
 
 Say the caveat in the same breath as the scores.
+
+### Say this
 
 On the gold shops, the build set G-001 to G-050 is 50 of 50. The holdout, G-051 to G-071, was run once and is 21 of 21. A pass means the outcome matches, a refused shop has no review id, every other shop has one id that does not change, and the reply does not say the shop is live.
 
@@ -332,9 +356,11 @@ What about a fee the model mentions? The critic removes it. Fees are not somethi
 
 ## 10. Four services. The links are public.
 
-### Say this
+### Cue
 
 Stop here. Read the four links. Do not start a new application on stage.
+
+### Say this
 
 The repositories are public under Capstone-iPe. The Langfuse session for the demo is `app_2fc9ace8d96b`. The Drive link is the ten-minute recording of Lotus Tea House. The live web chat is `copilot-web-n05u.onrender.com`.
 

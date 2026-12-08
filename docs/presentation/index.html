@@ -86,16 +86,17 @@
     .stat.off b { color: var(--warn); }
     .arch {
       display: grid;
-      grid-template-columns: minmax(0, 0.85fr) 4.4rem minmax(0, 1fr) 4.4rem minmax(9.2rem, 1.45fr) 4.4rem minmax(0, 1fr);
-      grid-template-rows: auto 4.8rem auto 4.8rem auto;
+      grid-template-columns: minmax(0, 1fr) 5.4rem minmax(0, 1.15fr) 5.4rem minmax(0, 1.15fr) 5.4rem minmax(0, 1.15fr);
+      grid-template-rows: auto 4.6rem auto 4.6rem auto;
       align-items: stretch;
       width: 100%;
     }
     .lane {
       grid-column: 3;
       grid-row: 1 / 6;
-      background: #e4f0eb;
-      margin: 0 0.35rem;
+      background: linear-gradient(180deg, #cfe6dc 0%, #e8f4ef 55%, #cfe6dc 100%);
+      border-radius: 16px;
+      margin: 0 0.2rem;
     }
     .abox, .arrow { position: relative; z-index: 1; }
     .abox {
@@ -106,23 +107,33 @@
       text-align: center;
       background: #fff;
       border: 2px solid #1a4f63;
-      margin: 0.1rem 0.28rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(21, 32, 29, 0.1);
+      margin: 0.15rem 0.28rem;
       padding: 0.85rem 0.55rem;
       min-height: 5.4rem;
     }
     .abox b { font-size: clamp(1.05rem, 1.7vw, 1.45rem); line-height: 1.15; }
     .abox span { display: block; margin-top: 0.2rem; color: var(--mute); font-size: clamp(0.82rem, 1.15vw, 1rem); }
     .abox.model { background: #f8f3ea; border-color: #8a6a32; }
-    .abox.hub { background: #f4fbf8; border-color: #0f6e56; border-width: 3px; }
-    .abox.onb { align-items: stretch; justify-content: flex-start; padding: 0.65rem 0.5rem; }
-    .web, .doc, .bearer, .mcp, .verify { align-self: center; }
+    .abox.hub {
+      background: #0f6e56;
+      border-color: #0b5340;
+      color: #fff;
+      box-shadow: 0 14px 28px rgba(15, 110, 86, 0.28);
+    }
+    .abox.hub span { color: #d7efe7; }
+    .abox.onb { overflow: visible; }
     .tools-over {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 0.45rem);
       display: flex;
       flex-direction: column;
       align-items: stretch;
       gap: 0.28rem;
-      width: 100%;
-      margin: 0.55rem 0 0;
+      width: max-content;
+      margin: 0;
       padding: 0;
       list-style: none;
       counter-reset: tool;
@@ -133,9 +144,10 @@
       background: #0f6e56;
       color: #fff;
       border-radius: 999px;
-      padding: 0.16rem 0.45rem;
+      box-shadow: 0 4px 10px rgba(15, 110, 86, 0.22);
+      padding: 0.2rem 0.62rem;
       font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       line-height: 1.2;
       text-align: left;
       white-space: nowrap;
@@ -167,9 +179,14 @@
       position: absolute;
       background: #1a4f63;
     }
-    .arrow.right i { left: 0; right: 0.45rem; top: 50%; height: 2px; }
-    .arrow.up i { top: 0.45rem; bottom: 0; left: 50%; width: 2px; margin-left: -1px; }
-    .arrow.down i { top: 0; bottom: 0.45rem; left: 50%; width: 2px; margin-left: -1px; }
+    .arrow.right i { left: 0; right: 0.45rem; top: 50%; height: 3px; }
+    .arrow.up i { top: 0.45rem; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; }
+    .arrow.down i { top: 0; bottom: 0.45rem; left: 50%; width: 3px; margin-left: -1.5px; }
+    .arrow.hot i { background: #0f6e56; }
+    .arrow.hot.right::after { border-left-color: #0f6e56; }
+    .arrow.hot.up::after { border-bottom-color: #0f6e56; }
+    .arrow.hot.down::after { border-top-color: #0f6e56; }
+    .arrow.hot em { background: #0f6e56; color: #fff; border-color: #0b5340; }
     .arrow.right::after, .arrow.up::after, .arrow.down::after {
       content: "";
       position: absolute;
@@ -283,15 +300,15 @@
         <div class="arch" role="img" aria-label="The web chat calls only the copilot. The copilot asks Qwen, searches the corpus, and calls ONB. ONB verifies a document. The corpus calls the embedding model.">
           <div class="lane" aria-hidden="true"></div>
           <div class="abox model qwen"><b>Qwen3-8B</b><span>hosted chat</span></div>
-          <div class="arrow up ask" aria-hidden="true"><i></i><em>ask</em></div>
+          <div class="arrow up ask hot" aria-hidden="true"><i></i><em>ask</em></div>
           <div class="abox web"><b>Web chat</b><span>one thread</span></div>
-          <div class="arrow right bearer" aria-hidden="true"><i></i><em>Bearer</em></div>
+          <div class="arrow right bearer hot" aria-hidden="true"><i></i><em>Bearer</em></div>
           <div class="abox hub"><b>Copilot</b><span>asks, cites, critic</span></div>
-          <div class="arrow right mcp" aria-hidden="true"><i></i><em>MCP</em></div>
-          <div class="abox onb"><b>ONB</b><span>rules and state</span><ol class="tools-over"><li>next_step</li><li>save_answer</li><li>save_file</li><li>submit</li><li>get_review</li></ol></div>
+          <div class="arrow right mcp hot" aria-hidden="true"><i></i><em>MCP</em></div>
+          <div class="abox onb"><ol class="tools-over"><li>next_step</li><li>save_answer</li><li>save_file</li><li>submit</li><li>get_review</li></ol><b>ONB</b><span>rules and state</span></div>
           <div class="arrow right verify" aria-hidden="true"><i></i><em>verify</em></div>
           <div class="abox doc"><b>Document check</b><span>model, else rules</span></div>
-          <div class="arrow down search" aria-hidden="true"><i></i><em>search</em></div>
+          <div class="arrow down search hot" aria-hidden="true"><i></i><em>search</em></div>
           <div class="abox corpus"><b>onb-corpus</b><span>hybrid search</span></div>
           <div class="arrow right embed" aria-hidden="true"><i></i><em>embed</em></div>
           <div class="abox model bge"><b>bge-small</b><span>hosted embeddings</span></div>

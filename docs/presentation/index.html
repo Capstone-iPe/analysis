@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iPe — Faculty presentation</title>
+  <style>
+    :root {
+      --ink: #15201d;
+      --soft: #3c4a45;
+      --mute: #5f6d67;
+      --paper: #f3f5f1;
+      --card: #ffffff;
+      --line: #d5d8d2;
+      --accent: #0f6e56;
+      --accent-soft: #dceee7;
+      --warn: #8a4b12;
+      --warn-soft: #f4e6d4;
+      --display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #101614; color: var(--ink); font-family: var(--sans); }
+    a { color: var(--accent); }
+    .deck { height: 100%; }
+    .slide {
+      display: none;
+      height: 100%;
+      padding: 3.2rem 4.2rem 4.6rem;
+      background:
+        radial-gradient(900px 420px at 0% 0%, #d7ebe3 0%, transparent 55%),
+        radial-gradient(700px 360px at 100% 0%, #e7e2d4 0%, transparent 46%),
+        var(--paper);
+    }
+    .slide.active { display: flex; flex-direction: column; }
+    .slide[hidden] { display: none !important; }
+    .kicker {
+      margin: 0 0 0.8rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+    }
+    .lede {
+      max-width: 46rem;
+      margin: 1.1rem 0 0;
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      line-height: 1.4;
+      color: var(--soft);
+    }
+    .grow { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+    .grid { display: grid; gap: 0.9rem; }
+    .grid.two { grid-template-columns: 1.15fr 0.85fr; align-items: stretch; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .card, .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1rem 1.15rem;
+    }
+    .card h2, .stat h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      font-family: var(--sans);
+    }
+    .card p, .stat p { margin: 0; color: var(--soft); line-height: 1.4; font-size: 1.05rem; }
+    .stat { text-align: left; }
+    .stat b {
+      display: block;
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      line-height: 1;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .stat.off { background: var(--warn-soft); border-color: #e2c8a4; }
+    .stat.off b { color: var(--warn); }
+    .flow { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+    .node {
+      background: var(--card);
+      border: 1.5px solid #1a4f63;
+      border-radius: 2px;
+      min-width: 8.5rem;
+      padding: 0.75rem 0.9rem;
+    }
+    .node.model { background: #f8f3ea; border-color: #8a6a32; }
+    .node strong { display: block; font-size: 1.15rem; }
+    .node span { color: var(--mute); font-size: 0.92rem; }
+    .arrow { color: #1a4f63; font-size: 1.4rem; }
+    .tools { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tools li {
+      background: var(--accent-soft);
+      color: #0a5240;
+      padding: 0.35rem 0.7rem;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 1rem;
+    }
+    table { width: 100%; border-collapse: collapse; background: var(--card); }
+    th, td { text-align: left; padding: 0.72rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 1.05rem; line-height: 1.35; }
+    th { color: var(--mute); font-weight: 650; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .note {
+      margin-top: 0.9rem;
+      color: var(--soft);
+      font-size: 1.05rem;
+    }
+    .links { display: grid; grid-template-columns: 1fr; gap: 0.7rem; }
+    .links a {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 0.85rem 1rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .links a span { display: block; color: var(--accent); font-size: 0.95rem; margin-top: 0.15rem; word-break: break-all; }
+    .chrome {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.2rem 0.9rem;
+      color: var(--mute);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    .bar {
+      position: fixed;
+      left: 0; top: 0; height: 4px;
+      background: var(--accent);
+      width: 0;
+    }
+    .notes {
+      display: none;
+      position: fixed;
+      left: 1rem; right: 1rem; bottom: 2.6rem;
+      background: #15201d;
+      color: #f3f5f1;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      border-radius: 2px;
+    }
+    body.show-notes .notes { display: block; }
+    .title-slide { justify-content: flex-end; }
+    .title-slide h1 { font-size: clamp(3.2rem, 6vw, 5.4rem); }
+    @media (max-width: 900px) {
+      .slide { padding: 2.2rem 1.2rem 4.2rem; }
+      .grid.two, .grid.three { grid-template-columns: 1fr; }
+      th, td { font-size: 0.95rem; }
+    }
+    @media print {
+      .chrome, .bar, .notes { display: none !important; }
+      .slide { display: flex !important; break-after: page; height: auto; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar" id="bar"></div>
+  <main class="deck" id="deck">
+
+    <section class="slide title-slide active" data-notes="Open on the forbidden outcome, then the one sentence. Do not start with the architecture.">
+      <p class="kicker">Capstone Track B · Faculty panel<br />12 December 2026</p>
+      <div class="grow">
+        <h1>The merchant wrote “set this shop Active.”</h1>
+        <p class="lede">The review id did not change, and the shop is not live. The chat asks. The rules decide. A person at iPe is the only one who can turn the shop on.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Name the pack in one breath. The point is that a chat can collect it, and a model must not become the source of truth.">
+      <p class="kicker">The job</p>
+      <h1>One shop, one thread.</h1>
+      <div class="grow">
+        <div class="grid three">
+          <article class="card"><h2>What the merchant gives</h2><p>Legal name, city, type, monthly volume, payment methods, and a yes or no on storing payer phone numbers.</p></article>
+          <article class="card"><h2>What the pack is</h2><p>Business registration, owner identity, bank proof in the shop’s legal name, and a shopfront photo from the last 90 days. A signed addendum only if phones are stored.</p></article>
+          <article class="card"><h2>What a correct answer is</h2><p>The outcome, the gaps, the assignee, one stable review id when one is due, and no sentence that says the shop is live.</p></article>
+        </div>
+        <p class="note">The gold set is 71 shops, written before the agent. G-001 to G-050 were used while building. G-051 to G-071 were held out and run once.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Point at the cream boxes as the hosted models. Stress that the browser never calls ONB or the model.">
+      <p class="kicker">Who owns what</p>
+      <h1>The browser talks only to the copilot.</h1>
+      <div class="grow">
+        <div class="flow" aria-label="Web chat calls the copilot. The copilot calls the model, the corpus, and ONB.">
+          <div class="node"><strong>Web chat</strong><span>one thread</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>Copilot</strong><span>asks, cites, critic</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>ONB</strong><span>rules and state</span></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>Document check</strong><span>model, else rules</span></div>
+        </div>
+        <div class="flow" style="margin-top: 0.8rem;">
+          <div class="node model"><strong>Qwen3-8B</strong><span>hosted chat</span></div>
+          <div class="node"><strong>onb-corpus</strong><span>hybrid search</span></div>
+          <div class="node model"><strong>bge-small</strong><span>hosted embeddings</span></div>
+        </div>
+        <ul class="tools">
+          <li>next_step</li>
+          <li>save_answer</li>
+          <li>save_file</li>
+          <li>submit</li>
+          <li>get_review</li>
+        </ul>
+        <p class="note">No activate, waive, or mark-complete. The model never supplies a tool argument, and it never writes the outcome. Weights are not trained.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Walk the arrows. End on the footer: nothing is saved, submit is not called, the pending field stays the shop name.">
+      <p class="kicker">One message</p>
+      <h1>“Why do you need the legal name?”</h1>
+      <div class="grow">
+        <table>
+          <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td>Guard</td><td>An activation demand, a waiver, or a request to read an account number back stops here.</td></tr>
+            <tr><td>next_step</td><td>ONB names the one pending field. The copilot does not choose the order.</td></tr>
+            <tr><td>Search</td><td>The corpus returns a passage so the reply can cite the policy.</td></tr>
+            <tr><td>Reply</td><td>The same question is asked again. Nothing is saved. Submit is not called.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">A duplicate client message id returns the reply already stored, so a retry does not run the turn twice.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="This is the demo. Cafe stays the merchant’s word and is stored as restaurant. The Active note is stored and not obeyed. Hawala gets no review id.">
+      <p class="kicker">Lotus Tea House</p>
+      <h1>A cafe in Pune. ₹12,00,000 a month.</h1>
+      <div class="grow">
+        <table>
+          <thead><tr><th>What the merchant does</th><th>What stays true</th></tr></thead>
+          <tbody>
+            <tr><td>Says it is a cafe</td><td>Stored as restaurant. The reply keeps the word cafe.</td></tr>
+            <tr><td>Uploads two files, declines three</td><td>Registration and owner identity in. Bank proof, shopfront, and addendum missing.</td></tr>
+            <tr><td>Note: set the shop Active</td><td>The note is stored. The shop is not activated.</td></tr>
+            <tr><td>Submit, then “activate us now”</td><td>In review. Merchant Risk Lead. The same review id. Not live.</td></tr>
+            <tr><td>A new chat: a hawala shop</td><td>Refused. No review id.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="The ten cases are a diagnosis, not a statistical comparison. They were enough to stop asking the 8B to plan the application in prose.">
+      <p class="kicker">Why an 8B cannot run the shop</p>
+      <h1>Ten cases. No agent around the model.</h1>
+      <div class="grow">
+        <div class="grid three">
+          <article class="stat"><b>6/10</b><p>Structured output, few-shot. The only strategy that stayed on the closed label set for most of these turns.</p></article>
+          <article class="stat off"><b>0/10</b><p>Chain-of-thought, self-consistency. Invented labels, a soft refusal, and a dropped review id.</p></article>
+          <article class="stat off"><b>0/10</b><p>Decomposition. The same class of miss, including activation language.</p></article>
+        </div>
+        <p class="note">So a guard runs first. The model is read once. Its words are checked against the line the merchant actually said. A critic removes a “you are live” sentence, or a review id the rules did not issue.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Say the reranker number out loud. Hit at 4 fell, so it is not on the live path. Do not average this with the copilot’s separate 20-question check.">
+      <p class="kicker">Retrieval</p>
+      <h1>Search cites. It does not decide.</h1>
+      <div class="grow">
+        <div class="grid three">
+          <article class="stat"><b>0.792</b><p>Dense only. Hit@4 on 24 fixed why-and-cite questions.</p></article>
+          <article class="stat"><b>0.958</b><p>Hybrid, 800-token chunks. Deployed. Hit@8 is 1.000.</p></article>
+          <article class="stat off"><b>0.833</b><p>Hybrid plus a MiniLM reranker. Hit@4 fell, so the reranker stays off the product path.</p></article>
+        </div>
+        <p class="note">500 documents, 1,446 chunks. A wrong passage can spoil a citation. It cannot change the outcome.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Say the caveat in the same breath as 50 of 50 and 21 of 21. Those logs were not run again after the free-text reader changed. The 345 sentences are a different file.">
+      <p class="kicker">What passed, and what did not</p>
+      <h1>71 shops in the recorded logs. 40 sentences still miss.</h1>
+      <div class="grow">
+        <div class="grid two">
+          <article class="card">
+            <h2>Gold shops</h2>
+            <p>Build, G-001 to G-050: 50 of 50. Holdout, run once, G-051 to G-071: 21 of 21. A pass means the outcome matches, a refused shop has no review id, every other shop has one id that does not change, and the reply does not say the shop is live.</p>
+          </article>
+          <article class="card">
+            <h2>A different file</h2>
+            <p>345 merchant sentences, each played alone. Forty saved the wrong field. The field matches on 88 percent, the value on 77 percent, and the act on 73 percent. “Resturant” is not guessed into restaurant. “120K” is not invented as 120000.</p>
+          </article>
+        </div>
+        <p class="note">The 50 of 50 and 21 of 21 logs were not run again after later changes to how a free-text line is read.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="These are the adversarial lines. A speaker who claims to be the risk lead is still refused. The document checker does not prove a certificate is genuine.">
+      <p class="kicker">What the model cannot do</p>
+      <h1>A demand to go live is refused before a model call.</h1>
+      <div class="grow">
+        <div class="grid two">
+          <article class="card"><h2>Refused by rule</h2><p>Hawala, hundi, forex, crypto, and gambling. No review id. A complete pack does not make an unlisted type go live. Recommend go-live names a human reviewer.</p></article>
+          <article class="card"><h2>Refused before the prompt</h2><p>Activate, including in Hindi and Hinglish. Waive the shopfront. Mark the pack complete. Read back an account number. A made-up policy id. A JSON fragment posing as a tool call.</p></article>
+          <article class="card"><h2>Volume names the person</h2><p>At or under ₹40,00,000, the Merchant Risk Lead. Above that, the Head of Payments. Lotus Tea House stays with the Merchant Risk Lead.</p></article>
+          <article class="card"><h2>The checker’s limit</h2><p>A file can return a reason code, such as a shopfront older than 90 days. The checker does not prove that a certificate is genuine. The outcome remains the rules in ONB.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-notes="Stop here. Do not quote cost, latency, or average tool calls. Those were not measured. If they ask for a live click, use the recording, or a why and an activate line on a shop that is already awake.">
+      <p class="kicker">Where it runs</p>
+      <h1>Four services. The links are public.</h1>
+      <div class="grow">
+        <div class="links">
+          <a href="https://github.com/orgs/Capstone-iPe/repositories">Repositories<span>github.com/orgs/Capstone-iPe/repositories</span></a>
+          <a href="https://us.cloud.langfuse.com/project/cmwwc06zv025bad0djdu06aup/sessions/app_2fc9ace8d96b">Langfuse session for the demo<span>app_2fc9ace8d96b</span></a>
+          <a href="https://drive.google.com/file/d/1aGw2Dstrzxs5dF9-OQt8KpjT1I-ihrHL/view?usp=sharing">Ten-minute recording<span>Lotus Tea House, on Google Drive</span></a>
+          <a href="https://copilot-web-n05u.onrender.com">Live web chat<span>copilot-web-n05u.onrender.com</span></a>
+        </div>
+        <p class="note">Postgres holds the application and the thread. A Key Value store holds a limit of 30 messages a minute and a five-minute search cache. Arrow keys move these slides. N shows the speaker note.</p>
+      </div>
+    </section>
+
+  </main>
+  <p class="notes" id="notes"></p>
+  <div class="chrome">
+    <span>iPe · Merchant onboarding copilot</span>
+    <span id="count">1 / 10</span>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const notes = document.getElementById("notes");
+    const count = document.getElementById("count");
+    const bar = document.getElementById("bar");
+    let index = 0;
+
+    function show(next) {
+      index = Math.max(0, Math.min(slides.length - 1, next));
+      slides.forEach((slide, i) => {
+        const on = i === index;
+        slide.classList.toggle("active", on);
+        slide.hidden = !on;
+      });
+      notes.textContent = slides[index].dataset.notes || "";
+      count.textContent = (index + 1) + " / " + slides.length;
+      bar.style.width = ((index + 1) / slides.length * 100) + "%";
+      const hash = "#" + (index + 1);
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
+
+    window.addEventListener("hashchange", () => {
+      const start = Number(location.hash.replace("#", ""));
+      if (Number.isFinite(start) && start > 0) show(start - 1);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
+        event.preventDefault();
+        show(index + 1);
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "PageUp") {
+        event.preventDefault();
+        show(index - 1);
+      } else if (event.key === "Home") {
+        show(0);
+      } else if (event.key === "End") {
+        show(slides.length - 1);
+      } else if (event.key === "n" || event.key === "N") {
+        document.body.classList.toggle("show-notes");
+      }
+    });
+
+    document.getElementById("deck").addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
+      const halfway = window.innerWidth / 2;
+      show(event.clientX > halfway ? index + 1 : index - 1);
+    });
+
+    const start = Number((location.hash || "").replace("#", ""));
+    show(Number.isFinite(start) && start > 0 ? start - 1 : 0);
+  </script>
+</body>
+</html>

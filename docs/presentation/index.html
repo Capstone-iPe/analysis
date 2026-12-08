@@ -117,16 +117,19 @@
     .abox.onb { overflow: visible; }
     .tools-over {
       position: absolute;
-      left: 50%;
+      left: 0;
       bottom: calc(100% + 0.4rem);
-      transform: translateX(-50%);
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
       gap: 0.28rem;
       width: max-content;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: tool;
     }
-    .tools-over span {
+    .tools-over li {
       display: block;
       margin: 0;
       background: var(--accent-soft);
@@ -136,7 +139,17 @@
       font-family: ui-monospace, "SF Mono", Menlo, monospace;
       font-size: 0.78rem;
       line-height: 1.2;
+      text-align: left;
       white-space: nowrap;
+      counter-increment: tool;
+    }
+    .tools-over li::before {
+      content: counter(tool);
+      display: inline-block;
+      min-width: 0.9rem;
+      margin-right: 0.35rem;
+      font-family: var(--sans);
+      font-weight: 700;
     }
     .qwen { grid-column: 3; grid-row: 1; }
     .ask { grid-column: 3; grid-row: 2; }
@@ -277,7 +290,7 @@
           <div class="arrow right bearer" aria-hidden="true"><i></i><em>Bearer</em></div>
           <div class="abox hub"><b>Copilot</b><span>asks, cites, critic</span></div>
           <div class="arrow right mcp" aria-hidden="true"><i></i><em>MCP</em></div>
-          <div class="abox onb"><div class="tools-over"><span>next_step</span><span>save_answer</span><span>save_file</span><span>submit</span><span>get_review</span></div><b>ONB</b><span>rules and state</span></div>
+          <div class="abox onb"><ol class="tools-over"><li>next_step</li><li>save_answer</li><li>save_file</li><li>submit</li><li>get_review</li></ol><b>ONB</b><span>rules and state</span></div>
           <div class="arrow right verify" aria-hidden="true"><i></i><em>verify</em></div>
           <div class="abox doc"><b>Document check</b><span>model, else rules</span></div>
           <div class="arrow down search" aria-hidden="true"><i></i><em>search</em></div>
